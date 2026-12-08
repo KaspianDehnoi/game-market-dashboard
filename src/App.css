@@ -1,0 +1,556 @@
+
+:root {
+--primary: #8b6bcb;
+--primary-hover: #7655b5;
+--primary-soft: #f1ebfa;
+
+--success: #269b72;
+--success-hover: #1e805e;
+--success-soft: #e5f5ed;
+
+--chart-green: #269b72;
+--chart-violet: #9c7bd5;
+--chart-orange: #e9a23b;
+--chart-red: #e36b72;
+
+  /* Neutrals */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #172033;
+  --text-muted: #64748b;
+  --border: #e8edf4;
+
+  /* Radii */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04),
+               0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+
+  /* Spacing */
+  --s-1: 8px;
+  --s-2: 12px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 32px;
+  --s-6: 40px;
+}
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding: var(--s-4);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: var(--s-4) 0 var(--s-4);
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   Navbar
+   ============================================================ */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  background: var(--surface);
+  padding: 18px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 9px 14px;
+  border-radius: var(--r-sm);
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* ============================================================
+   Stat cards
+   ============================================================ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-bottom: var(--s-5);
+}
+
+.card {
+  background: var(--surface);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.card h2 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.8px;
+}
+
+.card p {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.card:nth-child(1) h2,
+.card:nth-child(2) h2,
+.card:nth-child(3) h2,
+.card:nth-child(4) h2 {
+  color: var(--success);
+}
+/* ============================================================
+   Region select
+   ============================================================ */
+.region-select {
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+
+  margin-bottom: var(--s-4);
+  padding: 12px 0;
+
+  background: var(--bg);
+}
+
+.region-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.region-buttons button {
+  border: 1px solid var(--border);
+  padding: 9px 18px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.region-buttons button:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #d8c9ef;
+}
+
+.region-buttons .active-region {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 3px 8px rgba(139, 107, 203, 0.22);
+}
+/* ============================================================
+   Charts — کارت‌های هم‌خانواده با .card
+   ============================================================ */
+.chart {
+  background: var(--surface);
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  margin-top: var(--s-5);
+  overflow-x: auto;
+}
+
+.chart h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+/* ============================================================
+   Genre buttons
+   ============================================================ */
+.genre-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.genre-buttons button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.genre-buttons button:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #d8c9ef;
+}
+
+.genre-buttons .active-genre {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ============================================================
+   Compare selects
+   ============================================================ */
+.compare-selects {
+  display: flex;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.compare-selects select {
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.compare-selects select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* ============================================================
+   Search
+   ============================================================ */
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: 20px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  padding: 13px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+/* Game ranking badges */
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rank-badge.rank-1 {
+  background: var(--success);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(38, 155, 114, 0.2);
+}
+
+.rank-badge.rank-2 {
+  background: #c9efdf;
+  color: #167653;
+}
+
+.rank-badge.rank-3 {
+  background: var(--success-soft);
+  color: var(--success);
+}
+/* ============================================================
+   Table
+   ============================================================ */
+
+table {
+  width: 100%;
+  background: var(--surface);
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.sales-value {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--success);
+}
+
+th {
+  background: var(--primary-soft);
+  color: #69518f;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+td {
+  color: var(--text);
+}
+
+tbody tr {
+  transition: background 0.15s ease;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #faf8fd;
+}
+
+
+/* ============================================================
+   Loading / Error
+   ============================================================ */
+.dashboard > p {
+  background: var(--surface);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 640px) {
+  body {
+    padding: var(--s-2);
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .navbar {
+    padding: var(--s-2) var(--s-3);
+  }
+
+  .card h2 {
+    font-size: 24px;
+  }
+
+  .chart {
+    padding: var(--s-3);
+  }
+
+  .search-input {
+    max-width: 100%;
+  }
+}
+
+/* Chart Tooltip */
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.recharts-default-tooltip {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(30, 20, 50, 0.1) !important;
+  padding: 12px 16px !important;
+}
+
+.recharts-tooltip-label {
+  color: var(--text) !important;
+  font-weight: 700;
+  margin-bottom: 8px !important;
+}
+
+.recharts-tooltip-item {
+  color: var(--text-muted) !important;
+  font-size: 13px;
+}
+
+/* Chart Styling */
+.recharts-cartesian-grid line {
+  stroke: #eee9f5;
+}
+
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line {
+  stroke: #e5e0ed;
+}
+
+.recharts-text {
+  fill: #777184;
+  font-size: 12px;
+}
+
+.recharts-legend-item-text {
+  color: var(--text-muted) !important;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .navbar {
+    padding: 14px 16px;
+  }
+
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-links a {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .card h2 {
+    font-size: 23px;
+  }
+
+  .chart {
+    padding: 16px;
+  }
+
+  .search-input {
+    max-width: 100%;
+  }
+
+  table {
+    min-width: 650px;
+  }
+}
+
+.bubble-timeline circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 500ms ease,
+    r 650ms ease;
+}
